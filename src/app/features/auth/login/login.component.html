@@ -1,0 +1,104 @@
+<div class="login-container">
+  <div class="login-card">
+    <!-- Logo & Header -->
+    <div class="login-header">
+      <div class="logo">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="48" height="48" rx="12" fill="url(#gradient)"/>
+          <path d="M24 14L30 20L24 26L18 20L24 14Z" fill="white" opacity="0.9"/>
+          <path d="M24 22L30 28L24 34L18 28L24 22Z" fill="white" opacity="0.6"/>
+          <defs>
+            <linearGradient id="gradient" x1="0" y1="0" x2="48" y2="48">
+              <stop offset="0%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#1e40af"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1>Welcome Back</h1>
+      <p>Sign in to access your CRM dashboard</p>
+    </div>
+
+    <!-- Login Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <!-- Error Alert -->
+      <div *ngIf="error()" class="alert alert-danger slide-up">
+        {{ error() }}
+      </div>
+
+      <!-- Username Field -->
+      <div class="form-group">
+        <label for="username" class="form-label">Username</label>
+        <input
+          type="text"
+          id="username"
+          class="form-control"
+          formControlName="username"
+          placeholder="Enter your username"
+          [class.is-invalid]="username?.invalid && username?.touched"
+        />
+        <div *ngIf="username?.invalid && username?.touched" class="form-error">
+          <span *ngIf="username?.errors?.['required']">Username is required</span>
+        </div>
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <input
+          type="password"
+          id="password"
+          class="form-control"
+          formControlName="password"
+          placeholder="Enter your password"
+          [class.is-invalid]="password?.invalid && password?.touched"
+        />
+        <div *ngIf="password?.invalid && password?.touched" class="form-error">
+          <span *ngIf="password?.errors?.['required']">Password is required</span>
+          <span *ngIf="password?.errors?.['minlength']">Password must be at least 6 characters</span>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="btn btn-primary btn-block"
+        [disabled]="loginForm.invalid || loading()"
+      >
+        <span *ngIf="!loading()">Sign In</span>
+        <span *ngIf="loading()" class="d-flex align-items-center justify-content-center gap-2">
+          <span class="spinner"></span>
+          Signing in...
+        </span>
+      </button>
+
+      <!-- Register Link -->
+      <div class="text-center mt-4">
+        <p class="text-muted">
+          Don't have an account?
+          <a routerLink="/register" class="link-primary">Create one</a>
+        </p>
+      </div>
+
+      <!-- Demo Credentials -->
+      <div class="demo-info">
+        <p class="text-center text-muted mb-2">Demo Accounts:</p>
+        <div class="demo-accounts">
+          <div class="demo-account">
+            <strong>Admin:</strong> admin / admin123
+          </div>
+          <div class="demo-account">
+            <strong>User:</strong> commercial / user123
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Background Decoration -->
+  <div class="background-decoration">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+  </div>
+</div>

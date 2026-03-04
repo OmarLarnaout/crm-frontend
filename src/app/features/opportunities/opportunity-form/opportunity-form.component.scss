@@ -1,0 +1,103 @@
+.dashboard-layout { display: flex; min-height: 100vh; background: var(--gray-50); }
+
+.sidebar {
+  width: 280px; background: linear-gradient(180deg, #1e3a8a 0%, #1e40af 50%, #2563eb 100%);
+  color: white; display: flex; flex-direction: column; box-shadow: 4px 0 12px rgba(0,0,0,.1); flex-shrink: 0;
+}
+.sidebar-header { padding: 2rem 1.5rem; border-bottom: 1px solid rgba(255,255,255,.1);
+  .logo { display: flex; align-items: center; gap: .75rem; h2 { font-size: 1.5rem; font-weight: 700; margin: 0; color: white; } }
+}
+.nav-menu { list-style: none; padding: 1rem 0; flex: 1; li { margin-bottom: .25rem; }
+  a { display: flex; align-items: center; gap: .875rem; padding: .875rem 1.5rem; color: rgba(255,255,255,.7);
+    text-decoration: none; font-weight: 500; transition: all .2s; border-left: 3px solid transparent;
+    svg { flex-shrink: 0; }
+    &:hover { background: rgba(255,255,255,.1); color: white; }
+    &.active { background: rgba(255,255,255,.15); color: white; border-left-color: white; }
+  }
+}
+.sidebar-footer { padding: 1.5rem; border-top: 1px solid rgba(255,255,255,.1);
+  .user-info { display: flex; align-items: center; gap: .875rem; margin-bottom: 1rem;
+    padding: .75rem; background: rgba(255,255,255,.1); border-radius: 12px;
+    .user-avatar { width: 40px; height: 40px; background: var(--primary-500); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-weight: 600; }
+    .user-details { flex: 1; min-width: 0;
+      .user-name { font-weight: 600; margin: 0; color: white; font-size: .875rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .user-role { margin: 0; font-size: .75rem; color: rgba(255,255,255,.6); text-transform: uppercase; }
+    }
+  }
+  .btn { width: 100%; justify-content: center; gap: .5rem; background: rgba(255,255,255,.1);
+    border-color: rgba(255,255,255,.2); color: white; &:hover { background: rgba(255,255,255,.2); } }
+}
+
+.main-content { flex: 1; padding: 2rem 3rem; overflow-y: auto; }
+
+.page-header { margin-bottom: 2rem;
+  h1 { font-size: 2rem; font-weight: 700; color: var(--gray-900); margin: .5rem 0 0; }
+}
+
+.back-link {
+  display: inline-flex; align-items: center; gap: .375rem; color: var(--gray-500);
+  text-decoration: none; font-size: .875rem; font-weight: 500; transition: color .2s;
+  &:hover { color: var(--primary-600); }
+}
+
+.form-card {
+  background: white; border-radius: 16px; box-shadow: var(--shadow); overflow: hidden;
+}
+
+.form-section {
+  padding: 1.75rem 2rem; border-bottom: 1px solid var(--gray-100);
+  &:last-of-type { border-bottom: none; }
+}
+
+.section-title {
+  font-size: 1rem; font-weight: 700; color: var(--gray-800);
+  margin: 0 0 1.25rem; padding-bottom: .75rem; border-bottom: 1px solid var(--gray-100);
+}
+
+.form-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+}
+
+.form-group {
+  display: flex; flex-direction: column; gap: .375rem;
+  &.form-group-full { grid-column: 1 / -1; }
+
+  label {
+    font-size: .8125rem; font-weight: 600; color: var(--gray-700);
+    .required { color: #ef4444; }
+  }
+
+  input, select, textarea {
+    padding: .625rem .875rem; border: 1px solid var(--gray-300); border-radius: 10px;
+    font-size: .9375rem; color: var(--gray-800); outline: none; transition: border-color .2s;
+    background: white; font-family: inherit;
+    &:focus { border-color: var(--primary-500); box-shadow: 0 0 0 3px rgba(59, 130, 246, .1); }
+    &::placeholder { color: var(--gray-400); }
+  }
+
+  textarea { resize: vertical; }
+}
+
+.form-actions {
+  display: flex; justify-content: flex-end; gap: .75rem;
+  padding: 1.5rem 2rem; background: var(--gray-50); border-top: 1px solid var(--gray-100);
+}
+
+.alert-danger { background: #fee2e2; color: #991b1b; padding: .875rem 1.25rem; border-radius: 10px; margin-bottom: 1.5rem; }
+
+.loading-state { display: flex; flex-direction: column; align-items: center; padding: 4rem; color: var(--gray-500);
+  .spinner { width: 40px; height: 40px; border: 3px solid var(--gray-200); border-top-color: var(--primary-500); border-radius: 50%; animation: spin .8s linear infinite; margin-bottom: 1rem; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 768px) {
+  .dashboard-layout { flex-direction: column; }
+  .sidebar { width: 100%; }
+  .main-content { padding: 1.5rem; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.form-group-full { grid-column: auto; }
+}
+
+.range-input { width: 100%; accent-color: var(--primary-500); cursor: pointer; }
